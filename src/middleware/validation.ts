@@ -15,17 +15,19 @@ export const validate = (schema: {
       }
       
       if (schema.params) {
-        req.params = schema.params.parse(req.params);
+        const parsedParams = schema.params.parse(req.params);
+        Object.assign(req.params, parsedParams);
       }
       
       if (schema.query) {
-        req.query = schema.query.parse(req.query);
+        const parsedQuery = schema.query.parse(req.query);
+        Object.assign(req.query, parsedQuery);
       }
       
       next();
     } catch (error) {
       if (error instanceof ZodError) {
-        const errors = error.errors.map(err => `${err.path.join('.')}: ${err.message}`);
+        const errors = error.issues.map(err => `${err.path.join('.')}: ${err.message}`);
         next(new ValidationError('Validation failed', errors));
       } else {
         next(error);
