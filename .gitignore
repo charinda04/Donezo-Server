@@ -52,4 +52,24 @@ Thumbs.db
 # Temporary folders
 tmp/
 temp/
+
+# Prisma generated files (already generated)
 /src/generated/prisma
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# JWT secrets and sensitive files
+.env.secret
+secrets/
+private-keys/
+
+# Test files
+*.test.env
+test-results/
+
+# Backup files
+*.bak
+*.backup
